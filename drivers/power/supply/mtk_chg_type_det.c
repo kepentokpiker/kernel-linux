@@ -388,6 +388,15 @@ static int mtk_ctd_probe(struct platform_device *pdev)
 		pr_notice("%s: run typec attach kthread fail\n", __func__);
 		return PTR_ERR(mci->attach_task);
 	}
+        /* cek status attach saat probe: event pertama bisa sudah lewat */
+        ret = tcpm_inquire_typec_attach_state(mci->tcpc_dev);
+        if (ret == TYPEC_ATTACHED_SNK ||
+            ret == TYPEC_ATTACHED_CUSTOM_SRC ||
+            ret == TYPEC_ATTACHED_NORP_SRC) {
+                dev_info(mci->dev, "%s: sudah tercolok saat probe (%d)\n",
+                         __func__, ret);
+                handle_typec_pd_attach(mci, ATTACH_TYPE_TYPEC);
+        }
 	dev_info(mci->dev, "%s: successfully\n", __func__);
 	return 0;
 }
