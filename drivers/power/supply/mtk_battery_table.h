@@ -456,10 +456,10 @@ int g_temperature[MAX_TABLE] = {
 };
 
 
-#define BAT_NTC_10 0
+#define BAT_NTC_10 1
 #define BAT_NTC_47 0
 
-#define BAT_NTC_100 1
+#define BAT_NTC_100 0
 
 #if (BAT_NTC_10 == 1)
 #define RBAT_PULL_UP_R             24000
@@ -478,7 +478,7 @@ int g_temperature[MAX_TABLE] = {
 #define BIF_NTC_R 16000
 
 #if (BAT_NTC_10 == 1)
-struct fg_temp fg_temp_table[21] = {
+struct fg_temp fg_temp_table[TEMP_TABLE_ITEM_NUM] = {
 		{-40, 195652},
 		{-35, 148171},
 		{-30, 113347},
@@ -499,6 +499,12 @@ struct fg_temp fg_temp_table[21] = {
 		{45, 4917},
 		{50, 4161},
 		{55, 3535},
+		{60, 3014},
+		{60, 3014},
+		{60, 3014},
+		{60, 3014},
+		{60, 3014},
+		{60, 3014},
 		{60, 3014}
 };
 #endif
